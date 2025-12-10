@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RInterm - Interactive Terminal Control Panel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🖥️ RInterm</h1>
+            <p class="subtitle">Interactive Terminal Control Panel - Manage and connect to remote Ubuntu machines</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Active Clients</span>
+                <span class="stat-value" id="active-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Status</span>
+                <span class="stat-value status-indicator" id="status">
+                    <span class="status-dot"></span>
+                    Connected
+                </span>
+            </div>
+            <div class="stat-item">
+                <button class="btn btn-refresh" onclick="refreshClients()">
+                    🔄 Refresh
+                </button>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input 
+                type="text" 
+                id="search-input" 
+                placeholder="Search by hostname or IP address..." 
+                onkeyup="filterClients()"
+            >
+        </div>
+
+        <div class="clients-container" id="clients-container">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading clients...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/clientManager.js"></script>
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            refreshClients();
+            // Auto-refresh every 5 seconds
+            setInterval(refreshClients, 5000);
+        });
+    </script>
+</body>
+</html>
+

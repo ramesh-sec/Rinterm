@@ -1,0 +1,29 @@
+[Unit]
+Description=Interactive Terminal Client
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+Restart=always
+RestartSec=5s
+
+# Update these paths and configuration
+ExecStart=/usr/local/bin/terminal-client -server ws://SERVER_IP:8443 -token YOUR_TOKEN_HERE
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=terminal-client
+
+# Security
+PrivateTmp=true
+NoNewPrivileges=false
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
+

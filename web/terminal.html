@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rinterm - Terminal Session</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/lib/xterm.css">
+</head>
+<body class="terminal-page">
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <div class="terminal-info">
+                <span class="terminal-title">Rinterm - <span id="client-name">Loading...</span></span>
+                <span class="terminal-status" id="connection-status">
+                    <span class="status-dot"></span>
+                    Connecting...
+                </span>
+            </div>
+            <div class="terminal-actions">
+                <button class="btn btn-small" onclick="clearTerminal()">Clear</button>
+                <button class="btn btn-small btn-danger" onclick="disconnect()">Disconnect</button>
+                <button class="btn btn-small" onclick="backToDashboard()">← Back to Dashboard</button>
+            </div>
+        </div>
+        <div id="terminal"></div>
+    </div>
+
+    <script src="/static/lib/xterm.js"></script>
+    <script src="/static/lib/xterm-addon-fit.js"></script>
+    <script src="/static/lib/xterm-addon-web-links.js"></script>
+    <script src="/static/js/terminal.js"></script>
+    <script>
+        // Get client ID and credentials from URL query parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const clientId = urlParams.get('clientId');
+        const clientName = urlParams.get('name') || 'Unknown';
+        const username = urlParams.get('username') || '';
+        const password = urlParams.get('password') || '';
+
+        if (!clientId) {
+            alert('No client ID specified');
+            window.location.href = '/';
+        } else {
+            document.getElementById('client-name').textContent = clientName;
+            
+            // Display login info
+            if (username) {
+                document.getElementById('client-name').textContent = clientName + ' (as ' + username + ')';
+            }
+            
+            initTerminal(clientId, username, password);
+        }
+    </script>
+</body>
+</html>
+
